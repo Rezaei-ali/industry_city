@@ -1,0 +1,18 @@
+{
+  "name": "شبکهٔ مخابراتی شهرک علمی تحقیقاتی اصفهان",
+  "target": "شهرک علمی تحقیقاتی اصفهان",
+  "target_en": "Isfahan Science and Research Town",
+  "source": "site-specific telecom generator",
+  "method": "manholes on clipped OSM road graph + terminals on building centroids + meshed FDH/FDT/FAT cables",
+  "generated": "2026-11-23",
+  "seed": 20261124,
+  "counts": {
+    "manholes": 620,
+    "terminals": 40,
+    "channels": 694,
+    "cables": 113,
+    "routed_cables": 113,
+    "note": "شبکهٔ مخابراتی مختص همین محدوده، مولد بر گراف معابر OSM."
+  },
+  "note": "این شبکه نقشهٔ برداشت‌شدهٔ واقعی نیست؛ توپولوژی برای تحلیل قطع و مسیر جایگزین است."
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "key": "S-PID-BLD-A",
+    "targetId": "BL:B480341705",
+    "targetName": "ساختمان شیخ بهایی",
+    "title": "P&ID — ساختمان شیخ بهایی",
+    "category": "P&ID",
+    "mime": "application/pdf",
+    "size": 380732,
+    "builtin": true,
+    "created": 1795352538400
+  },
+  {
+    "key": "S-PID-BLD-C",
+    "targetId": "BL:S001",
+    "targetName": "ساختمان مرکزی C",
+    "title": "P&ID — ساختمان مرکزی C",
+    "category": "P&ID",
+    "mime": "application/pdf",
+    "size": 351425,
+    "builtin": true,
+    "created": 1795352538401
+  },
+  {
+    "key": "S-PID-TWR-A",
+    "targetId": "EQ:TOWER-A",
+    "targetName": "برج ماکرو — 24EXTDA",
+    "title": "P&ID — برج ماکرو 24EXTDA",
+    "category": "P&ID",
+    "mime": "application/pdf",
+    "size": 344254,
+    "builtin": true,
+    "created": 1795352538401
+  },
+  {
+    "key": "S-PID-CAB-C",
+    "targetId": "EQ:CABINET-C",
+    "targetName": "کابینت توزیع فیبر — 24EXTDC",
+    "title": "P&ID — کابینت توزیع فیبر 24EXTDC",
+    "category": "P&ID",
+    "mime": "application/pdf",
+    "size": 320345,
+    "builtin": true,
+    "created": 1795352538402
+  },
+  {
+    "key": "S-PID-DC-C",
+    "targetId": "EQ:DC-C",
+    "targetName": "مرکز داده مخابراتی — 24EXTDC",
+    "title": "P&ID — مرکز داده مخابراتی 24EXTDC",
+    "category": "P&ID",
+    "mime": "application/pdf",
+    "size": 328096,
+    "builtin": true,
+    "created": 1795352538403
+  },
+  {
+    "key": "S-IMG-SITE-A",
+    "targetId": "BL:S006",
+    "targetName": "ساختمان مرکزی A",
+    "title": "نقشهٔ موقعیت و مسیر کابل — ساختمان A",
+    "category": "نقشه موقعیت",
+    "mime": "image/jpeg",
+    "size": 66659,
+    "builtin": true,
+    "created": 1795352538403
+  },
+  {
+    "key": "S-IMG-TWR-A",
+    "targetId": "EQ:TOWER-A",
+    "targetName": "برج ماکرو — 24EXTDA",
+    "title": "نقشهٔ نصب برج و آنتن — 24EXTDA",
+    "category": "نقشه نصب",
+    "mime": "image/jpeg",
+    "size": 67651,
+    "builtin": true,
+    "created": 1795352538404
+  },
+  {
+    "key": "S-IMG-ODF-A",
+    "targetId": "EQ:ODF-A",
+    "targetName": "قاب توزیع نوری ODF — 24EXTDA",
+    "title": "چیدمان قاب توزیع نوری ODF — 24EXTDA",
+    "category": "چیدمان رک",
+    "mime": "image/jpeg",
+    "size": 49714,
+    "builtin": true,
+    "created": 1795352538404
+  }
+]

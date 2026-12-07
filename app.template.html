@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebGIS زیرساخت شهرک علمی تحقیقاتی اصفهان</title>
+<script>try{if(sessionStorage.getItem('jay.auth')==='1')document.documentElement.classList.add('auth-ok')}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23086dc6'/%3E%3Cpath%20d='M32%208L56%2032L32%2056L8%2032Z'%20fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css">
+<style>/*STYLE*//*LOGIN_STYLE*//*PHASE0_STYLE*//*PHASE1A_STYLE*//*PHASE1B_STYLE*//*PHASE1C_STYLE*//*PHASE1D_STYLE*/</style></head><body>
+<div id="loginScreen" class="login-screen" role="dialog" aria-modal="true" aria-labelledby="loginTitle" aria-hidden="false">
+  <div class="login-container">
+    <div class="login-wrap">
+      <div class="login-card">
+        <div class="login-logo"><img src="__LOGIN_LOGO__" alt="لوگوی شرکت مدرن اندیشان ساعی"></div>
+        <div class="login-head"><p id="loginTitle" dir="rtl" class="login-title">WebGIS زیرساخت شهرک علمی تحقیقاتی اصفهان</p></div>
+        <div class="login-form-wrap">
+          <form id="loginForm" class="login-form" novalidate>
+            <div class="login-item" data-field="username">
+              <span class="login-input">
+                <span class="login-prefix" aria-hidden="true"><svg viewBox="64 64 896 896" focusable="false" data-icon="user" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M858.5 763.6a374 374 0 00-80.6-119.5 375.63 375.63 0 00-119.5-80.6c-.4-.2-.8-.3-1.2-.5C719.5 518 760 444.7 760 362c0-137-111-248-248-248S264 225 264 362c0 82.7 40.5 156 102.8 201.1-.4.2-.8.3-1.2.5-44.8 18.9-85 46-119.5 80.6a375.63 375.63 0 00-80.6 119.5A371.7 371.7 0 00136 901.8a8 8 0 008 8.2h60c4.4 0 7.9-3.5 8-7.8 2-77.2 33-149.5 87.8-204.3 56.7-56.7 132-87.9 212.2-87.9s155.5 31.2 212.2 87.9C779 752.7 810 825 812 902.2c.1 4.4 3.6 7.8 8 7.8h60a8 8 0 008-8.2c-1-47.8-10.9-94.3-29.5-138.2zM512 534c-45.9 0-89.1-17.9-121.6-50.4S340 407.9 340 362c0-45.9 17.9-89.1 50.4-121.6S466.1 190 512 190s89.1 17.9 121.6 50.4S684 316.1 684 362c0 45.9-17.9 89.1-50.4 121.6S557.9 534 512 534z"></path></svg></span>
+                <input id="loginUser" name="username" type="text" placeholder="نام کاربری" autocomplete="username" dir="rtl" aria-label="نام کاربری" aria-invalid="false">
+              </span>
+              <div class="login-error" aria-live="polite">الزامی</div>
+            </div>
+            <div class="login-item" data-field="password">
+              <span class="login-input login-input-password">
+                <input id="loginPass" name="password" type="password" placeholder="رمز عبور" autocomplete="current-password" dir="rtl" aria-label="رمز عبور" aria-invalid="false">
+                <button type="button" id="loginEye" class="login-suffix login-eye" aria-label="نمایش رمز عبور" tabindex="-1">
+                  <svg class="eye-open" viewBox="64 64 896 896" focusable="false" data-icon="eye" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M942.2 486.2C847.4 286.5 704.1 186 512 186c-192.2 0-335.4 100.5-430.2 300.3a60.3 60.3 0 000 51.5C176.6 737.5 319.9 838 512 838c192.2 0 335.4-100.5 430.2-300.3 7.7-16.2 7.7-35 0-51.5zM512 766c-161.3 0-279.4-81.8-362.7-254C232.6 339.8 350.7 258 512 258s279.4 81.8 362.7 254C791.5 684.2 673.4 766 512 766z"></path></svg>
+                  <svg class="eye-off" viewBox="64 64 896 896" focusable="false" data-icon="eye-invisible" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M942.2 486.2Q889.47 375.11 816.7 305l-50.88 50.88C807.31 395.53 843.45 447.4 874.7 512 791.5 684.2 673.4 766 512 766q-72.67 0-133.87-22.38L323 798.75Q408 838 512 838q288.3 0 430.2-300.3a60.29 60.29 0 000-51.5zm-63.57-320.64L836 122.88a8 8 0 00-11.32 0L715.31 232.2Q624.86 186 512 186q-288.3 0-430.2 300.3a60.3 60.3 0 000 51.5q56.69 119.4 136.5 191.41L112.48 835a8 8 0 000 11.31L155.17 889a8 8 0 0011.31 0l712.15-712.12a8 8 0 000-11.32zM149.3 512C232.6 339.8 350.7 258 512 258c54.54 0 104.13 9.36 149.12 28.39l-70.3 70.3a176 176 0 00-238.13 238.13l-83.42 83.42C223.1 637.49 183.3 582.28 149.3 512zm246.7 0a112.11 112.11 0 01146.2-106.69L401.31 546.2A112 112 0 01396 512z"></path></svg>
+                </button>
+              </span>
+              <div class="login-error" aria-live="polite">الزامی</div>
+            </div>
+            <button id="loginSubmit" type="submit" class="login-submit"><span>ورود</span></button>
+            <div id="loginAuthError" class="login-auth-error" role="alert"></div>
+          </form>
+        </div>
+      </div>
+      <div class="login-footer">
+        <a href="https://saeegeo.com/">
+          <img src="__LOGIN_SAEE__" alt="">
+          <p>طراحی و توسعه توسط شرکت مدرن اندیشان ساعی</p>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="boot"><div class="boot-card"><div class="spinner"></div><b>در حال آماده‌سازی سامانه…</b><small>بارگذاری داده‌های GIS و مدل سه‌بعدی</small></div></div>
+
+<header class="app-header">
+  <div class="hdr-brand">
+    <button type="button" id="railToggle" class="hdr-menu-btn" aria-label="نمایش یا پنهان‌کردن منو" aria-expanded="false" title="منو">☰</button>
+    <img class="hdr-logo" src="__LOGIN_LOGO__" alt="WebGIS">
+    <span class="hdr-title">WebGIS زیرساخت شهرک علمی تحقیقاتی اصفهان</span>
+    <div class="hdr-date"><span id="hdrClock">--:--</span><span class="hdr-sep">-</span><span id="hdrDate">امروز</span></div>
+  </div>
+  <div class="hdr-views">
+    <div class="seg mode"><button id="m2d" title="نمای دوبعدی">نقشه</button><button id="m3d" title="نمای سه‌بعدی">۳بعدی</button><button id="msp" class="on" title="نمای ترکیبی">ترکیبی</button></div>
+  </div>
+  <div class="hdr-left">
+    <button type="button" id="btnTheme" class="hdr-theme-btn" title="تغییر روشنایی" aria-label="تغییر روشنایی">◐</button>
+    <details class="hdr-user" id="hdrUser">
+      <summary class="hdr-user-summary" aria-label="حساب کاربری">
+        <span class="hdr-avatar">م</span>
+        <span class="hdr-user-meta"><b>مدیر سامانه</b><small>مدیر سیستم</small></span>
+        <span class="hdr-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="hdr-menu"><button type="button" id="hdrLogout">خروج از سامانه</button></div>
+    </details>
+  </div>
+</header>
+
+<main>
+<nav id="rail" aria-label="ابزارها"></nav>
+
+<section id="tool" class="card"><button id="toolClose" class="panel-close" title="بستن">×</button>
+  <div class="tp" data-t="dashboard">
+    <h3>داشبورد شهرک علمی تحقیقاتی اصفهان</h3><p class="hint">نمای کلی زیرساخت‌های مخابرات، آب، برق و گاز؛ آمار دارایی‌ها، هشدارها و دسترسی سریع به تحلیل‌ها.</p>
+    <div id="jayDash" class="jay-dash">—</div>
+  </div>
+
+  <div class="tp" data-t="utilities">
+    <h3>شبکه‌های شهری</h3><p class="hint">لایه‌های آب، برق و گاز روی معابر محدوده و شبکهٔ مخابرات مختص همین شهرک است.</p>
+    <div id="jayUtilStats" class="mini-stats"></div>
+    <div class="jay-util-toggles" id="jayUtilToggles"></div>
+    <div class="btns"><button id="jayUtilAll" class="pri">نمایش همه</button><button id="jayUtilNone">پنهان‌کردن همه</button><button id="jayUtilFit">نمای کلی شبکه‌ها</button></div>
+    <div id="jayUtilNote" class="out"></div>
+  </div>
+
+  <div class="tp" data-t="conflicts">
+    <h3>تداخل و حریم زیرساخت</h3><p class="hint">تقاطع‌ها و فاصلهٔ عمودی کمتر از حد مجاز بین شبکه‌ها؛ برای بررسی، هر مورد را انتخاب کنید.</p>
+    <div class="chips-filter" id="jayConflictFilter"></div>
+    <div id="jayConflictStats" class="mini-stats"></div>
+    <div id="jayConflictList" class="res tall"></div>
+  </div>
+
+  <div class="tp" data-t="los">
+    <h3>تحلیل خط دید (LOS)</h3><p class="hint">مبدأ و مقصد را روی نقشه یا مدل سه‌بعدی انتخاب کنید؛ موانع ساختمانی و فاصله گزارش می‌شود.</p>
+    <div class="btns"><button id="jayLosSrc" class="pri">انتخاب مبدأ</button><button id="jayLosDst">انتخاب مقصد</button><button id="jayLosRun">اجرای تحلیل</button><button id="jayLosClear">پاک‌کردن</button></div>
+    <div id="jayLosInfo" class="out">مبدأ و مقصد را انتخاب کنید.</div>
+    <div class="row"><span>ارتفاع آنتن/نقطه (m)</span><input type="number" id="jayLosH" value="1.7" min="0" step="0.1" style="width:92px"></div>
+    <div id="jayLosRes" class="res"></div>
+    <p class="hint">تحلیل بر پایهٔ هندسهٔ ساختمان‌های OSM و زمین تخت است؛ برای طراحی واقعی کافی نیست.</p>
+  </div>
+
+  <div class="tp" data-t="scenarios">
+    <h3>راهنما و سناریوها</h3><p class="hint">برای ارائه به مشتری، یک سناریوی آماده را اجرا کنید یا از راهنمای سریع استفاده کنید.</p>
+    <details class="adv" open><summary>شروع سریع و کلیدهای میانبر</summary>
+      <div class="quick-guide"><div class="quick-row"><b>۱</b><span>یک تجهیز، کابل، خط یا لوله را روی نقشه/مدل انتخاب کنید.</span></div><div class="quick-row"><b>۲</b><span>برای خرابی شبکه، دارایی خطی را انتخاب و «قطع و تحلیل» را بزنید.</span></div><div class="quick-row"><b>۳</b><span>برای اندازه‌گیری، ابزار اندازه را باز کنید و نقاط را کلیک کنید.</span></div><div class="quick-shortcuts"><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> حالت نمایش</span><span><kbd>M</kbd> اندازه‌گیری</span><span><kbd>C</kbd> خرابی</span><span><kbd>F</kbd> نمای کلی</span><span><kbd>Esc</kbd> بستن/لغو</span><span><kbd>Ctrl</kbd>+<kbd>K</kbd> جست‌وجو</span></div></div>
+    </details>
+    <div class="scen-list" id="scenList"></div>
+  </div>
+
+  <div class="tp" data-t="search">
+    <h3>جست‌وجوی دارایی</h3><p class="hint">نام یا شناسهٔ منهول، کانال، ترمینال، کابل، ساختمان یا تجهیز را بنویسید.</p>
+    <input type="search" id="q" placeholder="مثلاً IFC-MH-0001، IFC-CBL-0001، IFC-FDH-01، CH:ifc-0001">
+    <div id="qres" class="res"></div>
+    <div class="mini-stats" id="qstats"></div>
+  </div>
+
+  <div class="tp" data-t="layers">
+    <h3>مدیریت لایه‌ها</h3><p class="hint">نقشهٔ پایه و نمایش عوارض را در نقشه کنترل کنید.</p>
+    <div class="row"><span>نقشهٔ پایه</span></div>
+    <select id="basemap"><option value="osm">OpenStreetMap</option><option value="gsat">Google Satellite</option><option value="ghyb">Google Hybrid</option><option value="gter">Google Terrain</option></select>
+    <div class="layer-grid">
+      <label class="sw"><input type="checkbox" id="lMh" checked>منهول‌ها <small id="cMh"></small></label>
+      <label class="sw"><input type="checkbox" id="lCh" checked>کانال و داکت <small id="cCh"></small></label>
+      <label class="sw"><input type="checkbox" id="lTm" checked>ترمینال‌ها <small id="cTm"></small></label>
+      <label class="sw"><input type="checkbox" id="lCab" checked>کابل‌ها <small id="cCab"></small></label>
+      <label class="sw"><input type="checkbox" id="lEq" checked>تجهیزات مخابراتی <small id="cEq"></small></label>
+      <label class="sw"><input type="checkbox" id="lLib" checked>مدل‌های سه‌بعدی کتابخانه <small id="cLib"></small></label>
+      <label class="sw"><input type="checkbox" id="lBl" checked>ساختمان‌ها <small id="cBl"></small></label>
+      <label class="sw"><input type="checkbox" id="lRoad" checked>معابر و بافت شهری</label>
+      <label class="sw"><input type="checkbox" id="lCityRoad" checked>معابر OSM محدوده</label>
+      <label class="sw"><input type="checkbox" id="lCityWater" checked>شبکهٔ آب</label>
+      <label class="sw"><input type="checkbox" id="lCityPower" checked>شبکهٔ برق</label>
+      <label class="sw"><input type="checkbox" id="lCityGas" checked>شبکهٔ گاز</label>
+      <label class="sw"><input type="checkbox" id="lCitySvc">انشعاب‌های مشترکین</label>
+      <label class="sw"><input type="checkbox" id="lCityNodes" checked>گره‌های شبکهٔ شهری</label>
+      <label class="sw"><input type="checkbox" id="lCityConflict" checked>تداخل و حریم</label>
+      <label class="sw"><input type="checkbox" id="lCityWaterPoly" checked>پهنه‌های آبی و پارک</label>
+      <label class="sw"><input type="checkbox" id="lCityTrees" checked>درختان</label>
+      <label class="sw"><input type="checkbox" id="lOsm" checked>نمایش نقشهٔ پایه <small class="warn">(اینترنت)</small></label>
+    </div>
+    <div id="chStats" class="mini-stats"></div>
+    <div class="row" style="margin-top:12px"><span>لایه‌های واردشده</span><small id="impCount" class="p0-muted"></small></div>
+    <div id="impLayers" class="res"></div>
+    <p class="hint">کانال‌های تکراری، بدون تیپ، مشکوک و فاقد کاربرد به همراه منهول‌ها و تجهیزات وابسته از این نمای کاری حذف شده‌اند.</p>
+    <details class="adv"><summary>گزینه‌های بیشتر لایه‌ها</summary>
+      <label class="sw" style="display:none"><input type="checkbox" id="lOsmSample">کاشی نمونهٔ OSM</label>
+      <label class="sw"><input type="checkbox" id="twoRowCables" checked>چیدمان دو ردیفهٔ کابل‌ها در کانال</label>
+      <div class="row"><span>رنگ کانال‌ها بر اساس</span></div>
+      <select id="cby"><option value="real">واقعی (بتن)</option><option value="type">نوع کانال</option><option value="layout">تیپ چیدمان</option><option value="depth">عمق</option><option value="ducts">تعداد داکت</option><option value="status">وضعیت عملیاتی</option></select>
+    </details>
+  </div>
+
+  <div class="tp" data-t="v3">
+    <h3>تنظیم نمای سه‌بعدی</h3><p class="hint">عمق داکت‌ها را بزرگ‌نمایی کنید تا لایهٔ زیرزمینی دیده شود؛ ساختمان‌ها در مقیاس واقعی می‌مانند.</p>
+    <div class="row"><span>شفافیت زمین</span><input type="range" id="gop" min="0" max=".95" step=".05" value=".45"></div>
+    <div class="row"><span>اغراق عمق</span><input type="range" id="vex" min="1" max="24" value="5"></div>
+    <div class="row"><span>اندازهٔ داکت/منهول</span><input type="range" id="sym" min="1" max="12" value="4"></div>
+    <label class="sw"><input type="checkbox" id="shadows" checked>سایه و نورپردازی واقع‌گرایانه</label>
+    <details class="adv"><summary>تنظیمات پیشرفتهٔ سه‌بعدی</summary>
+      <div class="row"><span>ارتفاع زمین (m)</span><input type="number" id="gz" value="1700" style="width:92px"></div>
+      <p class="hint">ارتفاع زمین در داده نیست؛ مقدار فرضی برای محاسبات ارتفاع است.</p>
+      <label class="sw"><input type="checkbox" id="sec">برش مقطعی</label>
+      <div class="row"><span>محور</span><select id="sax" style="width:92px"><option value="x">X</option><option value="z">Z</option></select></div>
+      <div class="row"><span>موقعیت</span><input type="range" id="sp" min="-12000" max="12000" step="50" value="0"></div>
+    </details>
+    <div class="btns"><button id="real">اندازهٔ واقعی (۱×)</button><button id="rst">بازنشانی</button></div>
+    <div class="btns"><button id="fitAll" class="pri">نمای کلی منطقه</button></div>
+  </div>
+
+  <div class="tp" data-t="bld">
+    <h3>ساختمان‌های سه‌بعدی</h3><p class="hint">ساختمان‌های نمونه با نما، پنجره، سقف و جزئیات معماری. هندسهٔ واقعی ساختمان در داده نیست.</p>
+    <div id="bst" class="out">—</div>
+    <div class="row"><span>شفافیت ساختمان‌ها</span><input type="range" id="bop" min=".08" max="1" step=".02" value=".92"></div>
+    <div class="row"><span>سطح جزئیات (LOD)</span><select id="jayLod" style="width:120px"><option value="full">کامل</option><option value="medium">متوسط</option><option value="low">سبک</option><option value="off">خاموش</option></select></div>
+    <label class="sw"><input type="checkbox" id="lUn">برجسته‌کردن ساختمان‌هایی که کانال از زیرشان می‌گذرد</label>
+    <div id="bldres" class="res"></div>
+  </div>
+
+  <div class="tp" data-t="equip">
+    <h3>تجهیزات مخابراتی</h3><p class="hint">تجهیزات سه‌بعدی مدل‌شده: برج ماکرو، BTS، کابینت فیبر، شلتر، پایه و آنتن بام.</p>
+    <div id="eqStats" class="mini-stats"></div>
+    <div class="chips-filter" id="eqFilter"></div>
+    <input type="search" id="eqSearch" placeholder="جست‌وجو در تجهیزات…">
+    <div id="eqList" class="res tall"></div>
+  </div>
+
+  <div class="tp" data-t="meas">
+    <h3>اندازه‌گیری سه‌بعدی</h3><p class="hint">فاصله، مساحت، ارتفاع و اختلاف ارتفاع را روی سطح واقعی مدل اندازه بگیرید. برای پایان و توقف، دوبار کلیک کنید.</p>
+    <div class="seg meas-mode four" id="measMode"><button data-mode="distance" class="on">فاصله</button><button data-mode="area">مساحت</button><button data-mode="height">ارتفاع</button><button data-mode="object">ارتفاع شیء</button></div>
+    <details class="adv"><summary>تنظیمات پیشرفتهٔ اندازه‌گیری</summary>
+      <label class="sw"><input type="checkbox" id="mCable" checked>امکان برداشت نقطه روی کابل سه‌بعدی</label>
+      <div class="row"><span>واحد طول</span><select id="mUnitLen"><option value="m">متر</option><option value="km">کیلومتر</option><option value="ft">فوت</option><option value="mi">مایل</option></select></div>
+      <div class="row"><span>واحد مساحت</span><select id="mUnitArea"><option value="m2">مترمربع</option><option value="ha">هکتار</option><option value="km2">کیلومترمربع</option></select></div>
+    </details>
+    <div class="btns"><button id="mStart" class="pri">شروع اندازه‌گیری</button><button id="mUndo">حذف آخرین نقطه</button><button id="mFinish">پایان</button><button id="mClear">پاک‌کردن</button></div>
+    <div id="meas" class="out measure-out">—</div>
+    <p class="hint">در نمای سه‌بعدی یا دوبعدی کلیک کنید. با حرکت ماوس پیش‌نمایش زنده و با دکمهٔ پایان، نتیجه قطعی می‌شود.</p>
+  </div>
+
+  <div class="tp" data-t="edit">
+    <h3>ویرایش تجهیز سه‌بعدی</h3><p class="hint">یک تجهیز مخابراتی را انتخاب کنید؛ با دستگیره‌های سه‌بعدی یا مقادیر عددی جابه‌جا، بچرخانید یا مقیاس دهید.</p><p class="hint">در این نسخه ویرایش هندسی برای تجهیزات مخابراتی (برج، BTS، کابینت، شلتر و…) فعال است.</p>
+    <div id="editTarget" class="out cable-picked">تجهیزی انتخاب نشده است.</div>
+    <div class="row"><span>انتخاب سریع تجهیز</span></div>
+    <select id="editPick"></select>
+    <div class="btns"><button id="editPickMap" class="map-pick-btn">انتخاب روی نقشه</button></div>
+    <div class="seg meas-mode" id="editMode"><button data-mode="translate" class="on">جابه‌جایی</button><button data-mode="rotate">چرخش</button><button data-mode="scale">مقیاس</button><button data-mode="elevate">ارتفاع</button></div>
+    <div class="edit-grid"><label>شرقی E<input type="number" id="eE" step=".1"></label><label>شمالی N<input type="number" id="eN" step=".1"></label><label>ارتفاع Y<input type="number" id="eY" step=".1"></label></div>
+    <div class="edit-grid"><label>چرخش X°<input type="number" id="eRX" step="1"></label><label>چرخش Y°<input type="number" id="eRY" step="1"></label><label>چرخش Z°<input type="number" id="eRZ" step="1"></label></div>
+    <div class="edit-grid"><label>مقیاس X<input type="number" id="eSX" min=".05" step=".05"></label><label>مقیاس Y<input type="number" id="eSY" min=".05" step=".05"></label><label>مقیاس Z<input type="number" id="eSZ" min=".05" step=".05"></label></div>
+    <div class="btns"><button id="editApply" class="pri">اعمال تغییرات</button><button id="editSave">ذخیره</button><button id="editCancel">لغو پیش‌نمایش</button></div>
+    <div class="btns"><button id="editUndo">واگرد</button><button id="editRedo">ازنو</button><button id="editReset">بازنشانی اولیه</button><button id="editHide" class="map-pick-btn">بستن پنل</button></div>
+    <div id="editStatus" class="out">بدون تغییر</div>
+  </div>
+
+  <div class="tp" data-t="cut">
+    <h3>قطع و تحلیل شبکه</h3><p class="hint">کابل، خط آب/برق/گاز یا لوله را مستقیماً در نقشه یا مدل سه‌بعدی کلیک کنید؛ سپس قطع و تحلیل را اجرا کنید.</p>
+    <div class="workflow-steps"><span class="on">۱ انتخاب دارایی</span><span>۲ قطع و تحلیل</span><span>۳ بررسی اثرها</span></div>
+    <div id="cutpicked" class="out cable-picked">دارایی خطی انتخاب نشده است. روی کابل، خط یا لوله در نقشه یا مدل کلیک کنید.</div>
+    <div class="btns"><button id="cutb" class="pri">قطع و تحلیل شبکه</button><button id="cutPick" class="map-pick-btn">انتخاب روی نقشه</button></div>
+    <div class="btns"><button id="cutfocus">تمرکز بر اثرها</button><button id="cutalt">مسیر جایگزین</button><button id="cutx">بازگردانی</button></div>
+    <div id="imp" class="out impact-out">—</div>
+    <details class="adv"><summary>سناریوی حاد و انتخاب پیشرفته</summary><button id="cutroute" class="danger">قطع مسیر داکت (حاد، مخابرات)</button><select id="cutc"></select><div class="btns"><button id="cutshow">نمایش مسیر دارایی</button></div></details>
+  </div>
+
+  <div class="tp" data-t="trace">
+    <h3>ردیابی شبکه</h3><p class="hint">یک تجهیز، ترمینال یا کابل را انتخاب کنید و مسیرهای بالادست و پایین‌دست را ببینید.</p>
+    <div id="traceInfo" class="out">—</div>
+    <div class="btns"><button id="traceRun" class="pri">ردیابی انتخاب</button><button id="tracePick" class="map-pick-btn">انتخاب روی نقشه</button><button id="traceFocus">تمرکز بر مسیر</button><button id="traceClear">پاک‌کردن</button></div>
+    <div id="traceList" class="res tall"></div>
+  </div>
+
+  <div class="tp" data-t="buf">
+    <h3>حریم عارضه و مسیر</h3><p class="hint">یک عارضه را روی نقشه انتخاب کنید تا همهٔ شبکه‌های آب، برق، گاز، مخابرات و ساختمان‌های داخل حریم نمایش داده شوند؛ یا مسیر پیشنهادی را بکشید.</p>
+    <div class="btns"><button id="bentity" class="pri">حریم عارضهٔ انتخاب‌شده</button><button id="bdraw">ترسیم مسیر و بررسی</button><button id="bend">پایان و محاسبه</button><button id="bclr">پاک‌کردن</button></div>
+    <div id="bres" class="out">یک عارضه را انتخاب کنید یا مسیر پیشنهادی را روی نقشه بکشید.</div>
+    <details class="adv"><summary>تنظیمات حریم</summary>
+      <div class="row"><span>شعاع حریم عارضه (متر)</span><input type="number" id="br" value="25" min="1" max="500" step="1" style="width:92px"></div>
+      <div class="row"><span>نوع کانال</span><select id="bf" style="width:150px"><option value="all">همهٔ کانال‌ها</option><option value="بتنی">کانال بتنی</option><option value="زیرزمینی">کانال زیرزمینی</option><option value="سینی هوایی">سینی هوایی</option></select></div>
+      <div class="row"><span>فاصلهٔ حریم مسیر (متر)</span><input type="number" id="bd" value="2" min="0" step=".5" style="width:92px"></div>
+    </details>
+    <p class="hint warn">حریم عارضه برای بررسی نمایشی است؛ فاصلهٔ ایمن EMI به ولتاژ و شیلدینگ وابسته است.</p>
+  </div>
+
+  <div class="tp" data-t="datahub">
+    <h3>داده و مدل — پایه</h3>
+    <p class="hint">مدل داده، داده‌های نمونه، فضای کاری و گزارش تغییرات. ذخیره‌سازی محلی و آمادهٔ اتصال به سرویس مرکزی.</p>
+    <div id="p0Stats" class="mini-stats"></div>
+    <div class="btns"><button id="p0Seed" class="pri">بارگذاری داده‌های نمونه</button><button id="p0Reload">بازخوانی</button><button id="p0Clear">پاک‌کردن داده‌ها</button></div>
+    <div class="row"><span>کاربر جاری</span><select id="p0User" style="width:190px"></select></div>
+    <div class="btns"><button id="p0Export">خروجی فضای کاری</button><button id="p0ImportBtn">ورود فضای کاری</button><input type="file" id="p0Import" accept=".json,.zip" hidden></div>
+    <div id="p0Status" class="out">در حال آماده‌سازی…</div>
+    <details class="adv"><summary>گزارش تغییرات (Audit)</summary><div id="p0Audit" class="res tall"></div></details>
+    <details class="adv"><summary>مدل داده</summary><pre id="p0Model" class="p0-code"></pre></details>
+  </div>
+
+  <div class="tp" data-t="import">
+    <div class="io-head">
+      <h3>ورود دادهٔ مکانی</h3>
+      <button id="ioHelpBtn" class="io-help-btn" type="button" title="راهنمای ورود" aria-label="راهنمای ورود">؟</button>
+    </div>
+    <p class="hint">فایل را رها کنید؛ بیشتر فایل‌ها خودکار روی نقشه می‌نشینند. فقط فایل‌های CAD/CSV با مختصات محلی یک مرحلهٔ جای‌گذاری دارند.</p>
+    <div id="ioStatusLine" class="io-status-line" role="status" aria-live="polite">آمادهٔ ورود</div>
+    <div id="ioHistoryBar" class="io-history hidden">
+      <button id="ioUndoBtn" type="button">↶ واگرد</button>
+      <button id="ioRedoBtn" type="button">↷ ازنو</button>
+    </div>
+
+    <div id="ioEmpty" class="io-empty">
+      <div id="ioDrop" class="io-drop" role="button" tabindex="0" aria-label="انتخاب یا رهاکردن فایل مکانی">
+        <div class="io-drop-icon" aria-hidden="true">⬆</div>
+        <b>فایل را اینجا رها کنید</b>
+        <span>یا <u>انتخاب فایل</u></span>
+        <small>GeoJSON · Shapefile ZIP · KML/KMZ · GPX · CSV · DXF · DWG · GeoPackage · IFC</small>
+      </div>
+      <input type="file" id="ioFile" accept=".geojson,.json,.zip,.kml,.kmz,.gpx,.csv,.dxf,.dwg,.gpkg,.ifc" hidden>
+      <div id="ioTips" class="io-tips">
+        <div class="io-tips-head"><b>۳ نکته برای شروع</b><button id="ioTipsClose" type="button" title="بستن" aria-label="بستن راهنما">×</button></div>
+        <ol>
+          <li>فایل را همین‌جا رها کنید؛ بیشتر فایل‌ها خودکار روی نقشه می‌نشینند.</li>
+          <li>اگر جای فایل اشتباه بود، از «تنظیمات لایه» → «تغییر جایگاه» استفاده کنید.</li>
+          <li>نام، رنگ و ستون‌ها را بعد از ورود تغییر دهید؛ ورود را متوقف نمی‌کنند.</li>
+        </ol>
+      </div>
+      <p class="io-privacy">🔒 فایل روی همین دستگاه پردازش می‌شود و جایی ارسال نمی‌شود.</p>
+    </div>
+
+    <div id="ioBusy" class="io-busy hidden" role="status" aria-live="polite">
+      <div class="io-spinner" aria-hidden="true"></div>
+      <b id="ioBusyText">در حال خواندن فایل…</b>
+      <div class="io-progress"><span id="ioProgressBar"></span></div>
+    </div>
+
+    <div id="ioResult" class="io-result hidden" role="status" aria-live="polite"></div>
+    <div id="ioBanner" class="io-banner hidden" role="status"></div>
+    <div id="ioError" class="io-error hidden" role="alert"></div>
+
+    <div id="ioPlacement" class="io-placement hidden">
+      <div class="io-place-head">
+        <b id="ioPlaceStep">مرحله ۱ از ۲</b>
+        <span id="ioPlaceTitle">این فایل مختصات جغرافیایی ندارد. آن را روی نقشه بگذارید</span>
+      </div>
+      <div id="ioPlaceSize" class="io-place-size"></div>
+      <div id="ioPlaceWarn" class="io-size-warn hidden"></div>
+      <div class="io-place-actions">
+        <button id="ioPlaceConfirm" class="pri" disabled>تأیید</button>
+        <button id="ioPlaceCancel">انصراف</button>
+      </div>
+      <p class="io-place-hint">فایل نیمه‌شفاف روی نشانگر است؛ یک‌بار روی نقشه کلیک کنید. بعد از قرار گرفتن، بکشید، بچرخانید یا اندازه را تغییر دهید.</p>
+      <details class="adv" id="ioPlaceAdvanced">
+        <summary>تنظیم دقیق (پیشرفته)</summary>
+        <div class="row"><span title="واحد مختصات فایل CAD/CSV؛ بیشتر فایل‌های CAD متر هستند.">واحد اندازه</span><select id="plUnit" title="واحد مختصات فایل؛ اگر اندازه اشتباه است اینجا را تغییر دهید" style="width:120px"><option value="m">متر</option><option value="mm">میلی‌متر</option><option value="cm">سانتی‌متر</option><option value="ft">فوت</option><option value="auto">خودکار</option></select></div>
+        <div class="row"><span title="مبدأ شرقی UTM 39N؛ برای جابه‌جایی دقیق عددی">نقطهٔ مبنا X (UTM)</span><input type="number" id="plAnchorX" title="مبدأ شرقی UTM 39N" style="width:120px"></div>
+        <div class="row"><span title="مبدأ شمالی UTM 39N؛ برای جابه‌جایی دقیق عددی">نقطهٔ مبنا Y (UTM)</span><input type="number" id="plAnchorY" title="مبدأ شمالی UTM 39N" style="width:120px"></div>
+        <div class="row"><span title="چرخش فایل حول مرکز، بر حسب درجه">چرخش (درجه)</span><input type="number" id="plRot" value="0" title="چرخش حول مرکز" style="width:92px"></div>
+        <div class="row"><span title="ضریب بزرگ‌نمایی/کوچک‌نمایی فایل">مقیاس</span><input type="number" id="plScale" value="1" step="0.001" title="ضریب مقیاس" style="width:92px"></div>
+        <label class="sw" title="برای نقشه‌های CAD که محور Y آن‌ها برعکس است"><input type="checkbox" id="plFlipY">معکوس‌کردن محور عمودی</label>
+        <div class="btns"><button id="plPickA">نقطهٔ A روی نقشه</button><button id="plPickB">نقطهٔ B روی نقشه</button><button id="plFit">برازش دو نقطه‌ای</button></div>
+        <div class="row"><span>مختصات محلی A</span><input type="number" id="plLocalAx" placeholder="x" style="width:70px"><input type="number" id="plLocalAy" placeholder="y" style="width:70px"></div>
+        <div class="row"><span>مختصات محلی B</span><input type="number" id="plLocalBx" placeholder="x" style="width:70px"><input type="number" id="plLocalBy" placeholder="y" style="width:70px"></div>
+        <div id="plGeoInfo" class="out">برای برازش، دو نقطه از نقشه و دو مختصات محلی متناظر وارد کنید.</div>
+        <div id="plRms" class="p0-muted" title="جذر میانگین مربعات خطای برازش؛ فقط برای کنترل دقت">RMS: —</div>
+        <p class="io-adv-note">سیستم مختصات مبدأ و اصطلاحات فنی در «تنظیمات لایه» قابل مشاهده و تغییر است.</p>
+      </details>
+    </div>
+
+    <div id="ioOther" class="io-other hidden">
+      <button id="ioAnother" class="pri">ورود فایل دیگر</button>
+      <button id="ioUndoLast">واگرد آخرین ورود</button>
+    </div>
+    <div id="ioReport" class="out hidden"></div>
+  </div>
+
+  <div class="tp" data-t="library">
+    <div class="p3-head">
+      <p class="hint p3-head-hint">مدل آماده را انتخاب کنید، سپس روی نقشه کلیک کنید. پیش‌نمایش سه‌بعدی، جست‌وجو و دسته‌بندی در همین صفحه است.</p>
+      <button type="button" id="p3AddModel" class="p3-add-btn" title="افزودن مدل GLB، glTF یا OBJ">＋ مدل</button>
+    </div>
+    <div class="p3-tabs" role="tablist">
+      <button type="button" class="on" data-p3tab="cat">کتابخانه <small id="p3CatCount">۰</small></button>
+      <button type="button" data-p3tab="placed">قرارگرفته‌ها <small id="p3Count">۰</small></button>
+    </div>
+    <div id="p3CatPane">
+      <div class="p3-search"><input id="p3Search" type="search" placeholder="جست‌وجو: نام، دسته یا کد…" autocomplete="off"><button type="button" id="p3ClearSearch" title="پاک‌کردن">×</button></div>
+      <div id="p3Groups" class="p3-chips"></div>
+      <div id="p3Recent" class="p3-recent"></div>
+      <div id="p3Grid" class="p3-grid"></div>
+      <div id="p3Empty" class="out hidden">موردی پیدا نشد. دسته یا عبارت جست‌وجو را تغییر دهید.</div>
+    </div>
+    <div id="p3PlacedPane" class="hidden">
+      <div class="p3-row"><input id="p3PlacedSearch" type="search" placeholder="جست‌وجو در عناصر قرارگرفته…"><select id="p3PlacedFilter"><option value="">همهٔ وضعیت‌ها</option><option value="installed">نصب‌شده</option><option value="planned">طراحی‌شده</option><option value="faulty">خراب</option><option value="reserved">رزرو</option></select></div>
+      <div id="p3PlacedStats" class="p3-stats"></div>
+      <div id="p3PlacedList" class="p3-placed-list"></div>
+    </div>
+    <div id="p3CustomPane" class="p3-custom-drawer hidden">
+      <div class="p3-custom-head"><b>افزودن مدل سه‌بعدی</b><button type="button" id="p3CustomClose" title="بستن">×</button></div>
+      <p class="hint">GLB یا glTF با منابع embedشده و OBJ. مدل پس از نرمال‌سازی واحد، محور و origin به همین کاتالوگ اضافه می‌شود.</p>
+      <div class="row"><span>واحد مدل</span><select id="p3ModelUnit" style="width:130px"><option value="m">متر</option><option value="cm">سانتی‌متر</option><option value="mm">میلی‌متر</option><option value="ft">فوت</option></select></div>
+      <div class="row"><span>محور بالا</span><select id="p3ModelUp" style="width:130px"><option value="Y">Y</option><option value="Z">Z</option></select></div>
+      <label class="sw"><input type="checkbox" id="p3ModelFit" checked>مقیاس خودکار تا ارتفاع پیش‌فرض</label>
+      <div class="btns"><button type="button" id="p3ModelBtn" class="pri">انتخاب فایل مدل</button><input id="p3ModelFile" type="file" accept=".glb,.gltf,.obj" hidden></div>
+      <div id="p3ModelMsg" class="out"></div>
+      <div class="btns" style="margin-top:12px"><button type="button" id="p3Export">خروجی GeoJSON</button><button type="button" id="p3ExportJson">خروجی JSON</button><button type="button" id="p3ImportBtn">ورود GeoJSON/JSON</button><input id="p3ImportFile" type="file" accept=".geojson,.json" hidden></div>
+      <div class="btns"><button type="button" id="p3CustomBack">بازگشت به کتابخانه</button></div>
+    </div>
+    <div id="p3PlaceBar" class="p3-place-bar hidden">
+      <div class="p3-place-head"><b id="p3PlaceName">—</b><button type="button" id="p3PlaceCancel" title="انصراف">×</button></div>
+      <div class="p3-place-grid">
+        <label>چرخش <input id="p3Rot" type="number" value="0" step="5"></label>
+        <label>مقیاس <input id="p3Scale" type="number" value="1" step="0.05" min="0.05"></label>
+        <label>فاصله خطی <input id="p3Spacing" type="number" value="40" step="1" min="0.5"></label>
+      </div>
+      <div class="p3-place-actions">
+        <button type="button" id="p3RotL">↺</button><button type="button" id="p3RotR">↻</button>
+        <button type="button" id="p3ScaleDown">−</button><button type="button" id="p3ScaleUp">+</button>
+        <button type="button" id="p3Linear">چیدمان خطی</button>
+        <button type="button" id="p3PlaceDone" class="pri">پایان</button>
+      </div>
+      <div id="p3PlaceHint" class="p3-hint">کلیک: قرار دادن · R: چرخش · Shift+Wheel: مقیاس · Alt: بدون Snap · Esc: انصراف</div>
+    </div>
+    <div id="p3Detail" class="p3-detail hidden"></div>
+    <div id="p3Msg" class="out hidden"></div>
+  </div>
+
+  <div class="tp" data-t="export">
+    <h3>خروجی دادهٔ مکانی</h3>
+    <p class="hint">GeoJSON، KML، CSV، Shapefile ZIP، DXF، DWG و GeoPackage. CRS و گزینه‌های CAD قابل انتخاب است.</p>
+    <div class="eo-field"><label for="eoFormat">قالب خروجی</label><select id="eoFormat"><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="csv">CSV</option><option value="shapefile">Shapefile ZIP</option><option value="dxf">DXF</option><option value="dwg">DWG</option><option value="gpkg">GeoPackage</option></select></div>
+    <div class="eo-field"><label for="eoCrs">CRS خروجی</label><select id="eoCrs"><option value="EPSG:4326">WGS84 (EPSG:4326)</option><option value="EPSG:32639">UTM 39N (EPSG:32639)</option><option value="LOCAL">مختصات محلی CAD</option></select></div>
+    <div class="eo-field"><label for="eoLayer">لایه‌های خروجی</label><select id="eoLayer" multiple size="7"></select></div>
+    <div class="btns eo-layer-actions"><button id="eoAll">همه</button><button id="eoNone">هیچ</button></div>
+    <details class="adv"><summary>گزینه‌های CAD</summary>
+      <div class="eo-field"><label for="eoUnit">واحد</label><select id="eoUnit"><option value="m">متر</option><option value="mm">میلی‌متر</option><option value="cm">سانتی‌متر</option><option value="ft">فوت</option></select></div>
+      <div class="eo-field"><label for="eoLayerMode">لایه‌بندی</label><select id="eoLayerMode"><option value="source">بر اساس لایهٔ مبدأ</option><option value="single">یک لایهٔ واحد</option></select></div>
+      <label class="sw"><input type="checkbox" id="eoColor" checked>حفظ رنگ‌ها</label>
+      <label class="sw"><input type="checkbox" id="eoText" checked>حفظ متن فارسی</label>
+    </details>
+    <div class="btns"><button id="eoRun" class="pri">خروجی</button></div>
+    <div id="eoStatus" class="out">لایه‌ای انتخاب نشده است.</div>
+  </div>
+
+  <div class="tp" data-t="users">
+    <h3>کاربران و نقش‌ها</h3>
+    <p class="hint">در نسخهٔ بدون بک‌اند، کاربران و نقش‌ها به‌صورت محلی نگه‌داری می‌شوند.</p>
+    <div id="p0UserList" class="res tall"></div>
+    <div id="p0UserNote" class="out"></div>
+  </div>
+
+  <div class="tp" data-t="topology">
+    <h3>توپولوژی و کیفیت اتصال</h3>
+    <p class="hint">اتصال انتهای کابل‌ها به ترمینال، سر آزاد، چند گزینهٔ نزدیک و ناسازگاری نوع با گزارش کیفیت.</p>
+    <div class="row"><span>تلورانس (m)</span><input type="number" id="tpTol" value="2" min="0.1" max="50" step="0.1" style="width:92px"></div>
+    <div class="btns"><button id="tpRun" class="pri">بررسی همهٔ لایه‌ها</button><button id="tpFocus">تمرکز بر خطاها</button><button id="tpClear">پاک‌کردن نشانه‌ها</button></div>
+    <div id="tpStats" class="mini-stats"></div>
+    <div id="tpList" class="res tall"></div>
+    <div id="tpReport" class="io-report"></div>
+  </div>
+
+  <div class="tp" data-t="tedit">
+    <h3>ویرایش ترسیمی ترمینال و کابل</h3>
+    <p class="hint">ترسیم مبتنی بر ترمینال: اتصال اجباری، Z برای هر رأس، ویرایش عددی، تراکنش و اعتبارسنجی اتصال.</p>
+    <div class="row"><span>لایهٔ ویرایش</span><select id="teLayer" style="width:170px"></select></div>
+    <div class="btns"><button id="teAddTerm" class="pri">افزودن ترمینال</button><button id="teAddCable">افزودن کابل</button><button id="teSelect">انتخاب</button><button id="teDelete">حذف انتخاب</button></div>
+    <div class="row"><span>Z (m)</span><input type="number" id="teZ" value="1700" step="0.1" style="width:96px"><span>چرخش</span><input type="number" id="teRot" value="0" step="1" style="width:74px"></div>
+    <div class="row"><span>تلورانس اتصال (m)</span><input type="number" id="teSnap" value="2" min="0.1" max="50" step="0.1" style="width:92px"></div>
+    <div class="row"><span>نوع ترمینال</span><select id="teType" style="width:130px"><option value="fiber">فیبر</option><option value="copper">مسی</option><option value="power">برق</option></select></div>
+    <div id="teEdit" class="p0-kv"></div>
+    <div class="btns"><button id="teCommit" class="pri">ثبت</button><button id="teCancel">لغو</button></div>
+    <div id="teStatus" class="out">تراکنش فعال نیست.</div>
+    <div id="teValidate" class="io-report"></div>
+  </div>
+
+  <div class="tp" data-t="indoor">
+    <h3>نقشهٔ داخلی ساختمان</h3>
+    <p class="hint">ساختمان ← طبقه ← اتاق ← تجهیزات؛ نقشهٔ طبقه، ظرفیت سینی/داکت، نفوذها و تحلیل خرابی داخلی.</p>
+    <div class="row"><span>ساختمان</span><select id="inBld" style="width:170px"></select></div>
+    <div class="row"><span>طبقه</span><select id="inFloor" style="width:170px"></select></div>
+    <div class="btns"><button id="inShowRooms" class="pri">نمایش اتاق‌ها</button><button id="inPlanIn">ورود نقشهٔ طبقه</button><input type="file" id="inPlanFile" accept=".geojson,.json,.kml" hidden><button id="inPlanOut">خروجی نقشه</button></div>
+    <div id="inStats" class="mini-stats"></div>
+    <div id="inTree" class="res tall"></div>
+    <div id="inFill" class="io-report"></div>
+    <div class="row"><span>تحلیل خرابی از</span><select id="inOutage" style="width:150px"></select></div>
+    <div class="btns"><button id="inOutageRun">اجرای تحلیل خرابی</button></div>
+    <div id="inOutageRes" class="out"></div>
+  </div>
+
+  <div class="tp" data-t="isp">
+    <div class="isp-head">
+      <div><h3>شبکهٔ داخلی ساختمان</h3><p class="hint">طبقات مشتق از OSM، پوستهٔ ساختمان نیمه‌شفاف، تجهیزات رک/ODF/سوییچ و ردیابی تا شبکهٔ بیرونی.</p></div>
+      <button type="button" id="ispExit" class="isp-exit" title="خروج از نمای داخلی">×</button>
+    </div>
+    <div class="row"><span>ساختمان</span><select id="ispBld" style="width:100%"></select></div>
+    <div id="ispSummary" class="isp-summary"></div>
+    <div id="ispNote" class="isp-note"></div>
+    <div class="isp-seg" role="group" aria-label="محدودهٔ طبقات">
+      <button type="button" data-isp-mode="all">همه طبقات</button>
+      <button type="button" data-isp-mode="single" class="on">تک‌طبقه</button>
+      <button type="button" data-isp-mode="range">محدوده</button>
+    </div>
+    <div class="row isp-range-row"><span>تا طبقه</span><input type="range" id="ispRange" min="0" max="5" value="0"><b id="ispRangeLabel">—</b></div>
+    <div id="ispStatus" class="out">برای شروع، یک طبقه را انتخاب کنید.</div>
+    <div class="isp-floor-list-head"><b>طبقات</b><small>ارتفاع از تراز همکف</small></div>
+    <div id="ispFloors" class="isp-floor-list"></div>
+    <div id="ispStats" class="mini-stats isp-stats"></div>
+    <div class="isp-actions">
+      <button type="button" id="ispFloorBtn">نمایش این طبقه</button>
+      <button type="button" id="ispTrace" class="pri">ردیابی انتخاب</button>
+      <button type="button" id="ispClearTrace">پاک‌کردن ردیابی</button>
+    </div>
+    <div class="isp-cut-box">
+      <div id="ispCut">برای شبیه‌سازی، یک رایزر را انتخاب و «قطع رایزر» را بزنید.</div>
+      <button type="button" id="ispClearCut">پاک‌کردن قطع</button>
+    </div>
+    <details class="adv isp-adv">
+      <summary>نمای پیشرفته</summary>
+      <label class="row isp-check"><input type="checkbox" id="ispXray" checked><span>پوستهٔ اشعه‌ای (X-Ray)</span></label>
+      <label class="row isp-check"><input type="checkbox" id="ispExplode"><span>نمای انفجاری طبقات</span></label>
+      <label class="row isp-check"><input type="checkbox" id="ispSection"><span>برش/نمای مقطعی</span></label>
+      <div class="row isp-range-row"><span>تراز برش</span><input type="range" id="ispSectionY" min="0" max="1" step="0.02" value="0.55"></div>
+      <p class="hint">کلیدهای میان‌بر: ↑/↓ طبقه، A همه، S تک‌طبقه، R محدوده، Esc خروج. تجهیزات با ابزار کتابخانه اضافه می‌شوند؛ Y همیشه از تراز طبقه محاسبه می‌شود.</p>
+      <button type="button" onclick="if(window.P3)P3.onTool('library')">کتابخانه و جانمایی</button>
+    </details>
+  </div>
+
+  <div class="tp" data-t="rulescan">
+    <h3>قواعد و پویش</h3>
+    <p class="hint">قواعد روی شبکهٔ موجود شهر اجرا می‌شوند؛ دادهٔ شهر تغییر نمی‌کند و هیچ کابل/تجهیز ساختگی برای تولید تخلف ساخته نمی‌شود. برای بررسی دادهٔ طراحی، منبع را تغییر دهید. قواعد فعال هنگام افزودن کابل/تجهیز هم بررسی می‌شوند.</p>
+
+    <div class="rs-tabs" role="tablist" aria-label="قواعد و پویش">
+      <button type="button" id="rsTabScan" class="on" role="tab" aria-selected="true" aria-controls="rsScanPane">پویش</button>
+      <button type="button" id="rsTabRules" role="tab" aria-selected="false" aria-controls="rsRulesPane">قواعد</button>
+    </div>
+
+    <section id="rsScanPane" class="rs-pane" role="tabpanel" aria-labelledby="rsTabScan">
+      <div class="rs-source">
+        <label for="rsSource">منبع دادهٔ قواعد</label>
+        <select id="rsSource">
+          <option value="city" selected>شبکهٔ موجود شهر</option>
+          <option value="workspace">دادهٔ طراحی</option>
+        </select>
+      </div>
+      <div class="rs-run-row">
+        <button id="rsRun" class="pri">پویش سریع</button>
+        <button id="rsFull" class="rs-secondary">پویش کامل</button>
+        <details class="rs-more">
+          <summary title="اقدام‌های بیشتر" aria-label="اقدام‌های بیشتر">⋯</summary>
+          <div class="rs-more-menu">
+            <button type="button" id="rsExport">خروجی گزارش</button>
+            <button type="button" id="rsResolveAll" class="danger-text">رفع همه</button>
+          </div>
+        </details>
+      </div>
+      <div id="rsStats" class="mini-stats"></div>
+      <input type="search" id="rsSearch" placeholder="جست‌وجو در تخلف‌ها…">
+      <div id="rsSevChips" class="rs-chips" role="group" aria-label="فیلتر شدت">
+        <button type="button" data-sev="" class="on">همه <b>0</b></button>
+        <button type="button" data-sev="forbidden">ممنوع <b>0</b></button>
+        <button type="button" data-sev="warning">هشدار <b>0</b></button>
+      </div>
+      <div id="rsList" class="res tall"></div>
+      <details class="rs-report-wrap">
+        <summary>خلاصه بر اساس قاعده</summary>
+        <div id="rsReport" class="io-report"></div>
+      </details>
+    </section>
+
+    <section id="rsRulesPane" class="rs-pane" role="tabpanel" aria-labelledby="rsTabRules" hidden>
+      <div class="tp-sec-h"><span class="bar"></span>مدیریت قواعد<button type="button" id="p0RuleNew" class="p0-rule-new">＋ قاعده جدید</button></div>
+      <div id="p0RuleStats" class="mini-stats"></div>
+      <input type="search" id="p0RuleSearch" placeholder="جست‌وجو در قواعد…">
+      <div id="p0RuleList" class="res tall rs-rules"></div>
+      <div id="p0RuleDetail" class="out">یک قاعده را انتخاب کنید.</div>
+    </section>
+  </div>
+
+  <div id="p0RuleEditor" class="p0-rule-modal hidden" role="dialog" aria-modal="true" aria-labelledby="p0RuleEditorTitle">
+    <div class="p0-rule-card">
+      <div class="p0-rule-head"><b id="p0RuleEditorTitle">قاعده جدید</b><button type="button" id="p0RuleEditorClose" class="p0-rule-x" aria-label="بستن">×</button></div>
+      <div class="p0-rule-form">
+        <label class="p0-rule-field wide"><span>نام قاعده</span><input id="p0RuleName" type="text" maxlength="90" placeholder="مثلاً حداقل فاصله ۲۰ متر"></label>
+        <label class="p0-rule-field wide"><span>توضیح</span><textarea id="p0RuleDesc" rows="2" placeholder="این قاعده چه چیزی را بررسی می‌کند؟"></textarea></label>
+        <label class="p0-rule-field"><span>دسته</span><select id="p0RuleCat"></select></label>
+        <label class="p0-rule-field"><span>شدت</span><select id="p0RuleSeverity"><option value="warning">هشدار</option><option value="forbidden">ممنوع</option></select></label>
+        <label class="p0-rule-field"><span>موضوع بررسی</span><select id="p0RuleSubject">
+          <option value="cable-all">همهٔ کابل‌ها</option>
+          <option value="cable-fiber">کابل فیبر</option>
+          <option value="cable-copper">کابل مسی</option>
+          <option value="cable-power">کابل برق</option>
+          <option value="equipment">همهٔ تجهیزات</option>
+        </select></label>
+        <label class="p0-rule-field"><span>شعاع (متر)</span><input id="p0RuleRadius" type="number" min="0.1" max="100000" step="0.1" value="20"></label>
+        <div class="p0-rule-field wide"><span>اقلام هدف</span><div class="p0-rule-checks">
+          <label><input id="p0RuleTargetCable" type="checkbox" checked> کابل‌های دیگر</label>
+          <label><input id="p0RuleTargetEquipment" type="checkbox" checked> تجهیزات</label>
+        </div></div>
+        <label class="p0-rule-field wide p0-rule-check"><input id="p0RuleIgnoreConnected" type="checkbox" checked> تجهیزات و کابل‌های متصل به دو سر کابل نادیده گرفته شوند</label>
+        <label class="p0-rule-field wide p0-rule-check"><input id="p0RuleEnforce" type="checkbox" checked> هنگام افزودن/اتصال، بررسی و اعمال شود</label>
+        <label class="p0-rule-field wide p0-rule-check"><input id="p0RuleQuick" type="checkbox"> در پویش سریع هم بررسی شود</label>
+      </div>
+      <div id="p0RuleFormMsg" class="p0-rule-msg"></div>
+      <div class="p0-rule-foot"><button type="button" id="p0RuleSave" class="pri">ذخیره و بررسی</button><button type="button" id="p0RuleCancel">انصراف</button></div>
+    </div>
+  </div>
+
+  <div class="tp" data-t="pilot">
+    <h3>پایلوت — حسابرسی و صحه‌گذاری</h3>
+    <p class="hint">حسابرسی دادهٔ موجود، شمارش تخلف، گزارش اصلاح و صحه‌گذاری سناریوهای خرابی.</p>
+    <div class="btns"><button id="piAudit" class="pri">حسابرسی داده</button><button id="piReport">گزارش اصلاح</button><button id="piExport">خروجی پایلوت</button></div>
+    <div id="piStats" class="mini-stats"></div>
+    <div id="piList" class="res tall"></div>
+    <div id="piOutage" class="out"></div>
+  </div>
+</section>
+
+<div id="toolResize" role="separator" aria-orientation="vertical" aria-label="تغییر عرض پنل ابزارها" title="کلیک: پهن/باریک — بکشید: عرض دلخواه" tabindex="0"><span>⇔</span></div>
+
+<div id="views" class="split">
+  <input type="checkbox" id="sync" checked hidden>
+  <div id="map2d"></div>
+  <div id="view3d">
+    <div id="hud">
+      <button data-hud="home" title="نمای کلی" aria-label="نمای کلی">⌂</button>
+      <button data-hud="top" title="نمای بالا" aria-label="نمای بالا">▣</button>
+      <button data-hud="reset" title="بازنشانی چرخش" aria-label="بازنشانی چرخش">⟳</button>
+      <button data-hud="sync" id="hudSync" class="on" title="همگام‌سازی ۲بعدی/۳بعدی" aria-label="همگام‌سازی ۲بعدی و ۳بعدی">⇄</button>
+    </div>
+    <div id="fps" class="hud-badge">—</div>
+    <div id="measLabels"></div>
+    <div id="tooltip" class="tooltip"></div>
+  </div>
+  <div class="tag">شاخص‌های زیرساخت و شبکهٔ تأسیسات</div>
+  <div id="legend"></div>
+  <div id="status">—</div>
+  <div id="netBar" class="net-bar hidden"><span class="net-badge">تحلیل شبکه</span><span id="netHintText">—</span><span id="netCount"></span><button id="netAction" class="hidden">—</button><button id="netReset">پاک‌کردن نمایش</button></div>
+  <div id="scenBar" class="scen-bar hidden"><div><b id="scenTitle"></b><span id="scenSteps"></span></div><button id="scenClose">×</button></div>
+</div>
+
+<aside id="info" class="card"><div class="empty">یک عارضه را روی نقشه یا مدل سه‌بعدی انتخاب کنید تا شناسنامهٔ کامل آن نمایش داده شود.</div></aside>
+</main>
+<div id="lsModal" class="ls-modal hidden" role="dialog" aria-modal="true" aria-labelledby="lsTitle">
+  <div class="ls-card">
+    <div class="ls-head"><b id="lsTitle">تنظیمات لایه</b><button id="lsClose" type="button" title="بستن" aria-label="بستن">×</button></div>
+    <div class="ls-tabs" role="tablist">
+      <button data-ls-tab="appearance" class="on" role="tab">ظاهر</button>
+      <button data-ls-tab="data" role="tab">داده</button>
+      <button data-ls-tab="spatial" role="tab">مکانی</button>
+      <button data-ls-tab="topology" role="tab">اتصال</button>
+      <button data-ls-tab="advanced" role="tab">پیشرفته</button>
+    </div>
+    <div class="ls-body">
+      <section data-ls-panel="appearance">
+        <div class="row"><span>نام لایه</span><input id="lsName" style="width:190px"></div>
+        <div class="row"><span>رنگ</span><input type="color" id="lsColor" value="#2f8cff" style="width:54px;padding:2px"></div>
+        <div class="row"><span>شفافیت</span><input type="range" id="lsOpacity" min="0" max="1" step="0.05" value="0.85"><b id="lsOpacityV" class="p0-muted">0.85</b></div>
+        <div class="row"><span>ارتفاع (m)</span><input type="number" id="lsExtrude" value="0" min="0" step="1" style="width:92px"></div>
+        <label class="sw"><input type="checkbox" id="lsVisible" checked>نمایش لایه</label>
+      </section>
+      <section data-ls-panel="data" class="hidden">
+        <p class="hint">نام فنی و عنوان فارسی ستون‌ها را تعیین کنید. این تنظیمات فقط نمایش و گزارش را تغییر می‌دهد.</p>
+        <div id="lsColumns" class="res tall"></div>
+        <div class="btns"><button id="lsSaveMapping">ذخیرهٔ قالب نگاشت</button><select id="lsMappingTpl" style="width:170px"></select></div>
+      </section>
+      <section data-ls-panel="spatial" class="hidden">
+        <div class="row"><span>سیستم مختصات مبدأ</span><select id="lsCrs" style="width:180px"><option value="EPSG:4326">WGS84 (EPSG:4326)</option><option value="EPSG:32639">UTM 39N (EPSG:32639)</option><option value="EPSG:3857">Web Mercator (EPSG:3857)</option><option value="LOCAL">مختصات محلی</option></select></div>
+        <p id="lsCrsNote" class="hint"></p>
+        <div class="btns"><button id="lsReposition" class="pri">تغییر جایگاه</button><button id="lsReloadSource">بارگذاری دوبارهٔ فایل</button></div>
+        <div class="out" id="lsSpatialInfo">—</div>
+        <details class="adv"><summary>تنظیمات عددی پیشرفته</summary>
+          <div class="row"><span>واحد فعلی</span><input id="lsUnit" value="متر" readonly style="width:120px"></div>
+          <div class="row"><span>چرخش فعلی (درجه)</span><input id="lsRotInfo" value="0" readonly style="width:92px"></div>
+          <div class="row"><span>مقیاس فعلی</span><input id="lsScaleInfo" value="1" readonly style="width:92px"></div>
+          <p class="hint">برای تغییر عددی چرخش/مقیاس/واحد، از «تغییر جایگاه» یا فایل اصلی استفاده کنید.</p>
+        </details>
+      </section>
+      <section data-ls-panel="topology" class="hidden">
+        <label class="sw"><input type="checkbox" id="lsTopo">اتصال انتهای خط/کابل به تجهیز نزدیک</label>
+        <div class="row"><span>تلورانس اتصال (m)</span><input type="number" id="lsTol" value="2" min="0.1" max="50" step="0.1" style="width:92px"></div>
+        <div class="btns"><button id="lsTopoRun">بررسی و اتصال دوباره</button></div>
+        <div id="lsTopoReport" class="out">—</div>
+      </section>
+      <section data-ls-panel="advanced" class="hidden">
+        <label class="sw"><input type="checkbox" id="lsPersist" checked>ذخیره در فضای کاری (بعد از بازخوانی بماند)</label>
+        <div class="out" id="lsMeta">—</div>
+        <div class="btns"><button id="lsUndo">واگرد</button><button id="lsRedo">ازنو</button><button id="lsDelete" class="danger">حذف لایه</button></div>
+      </section>
+    </div>
+    <div class="ls-foot"><button id="lsCancel">بستن</button><button id="lsSave" class="pri">ذخیره</button></div>
+  </div>
+</div>
+<div id="toast"></div>
+<noscript>برای اجرای این نسخه نمایشی، جاوااسکریپت را فعال کنید.</noscript>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/TransformControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Turf.js/6.5.0/turf.min.js"></script>
+<script>/*SAMPLE_DOCS*/</script>
+<script>/*BUNDLE*/</script>
+<script>/*CITY*/</script>
+<script>/*LIBRARY_CATALOG*/</script>
+<script>/*APP*/</script>
+<script>/*CITY_TOOLS*/</script>
+<script>/*PHASE0*/</script>
+<script>/*VENDOR_SHIM*/</script>
+<script>/*VENDOR_FFLATE*/</script>
+<script>/*VENDOR_TOGEO*/</script>
+<script>/*VENDOR_SHP*/</script>
+<script>/*VENDOR_SHPWRITE*/</script>
+<script>/*VENDOR_ACAD*/</script>
+<script>/*VENDOR_SQLJS*/</script>
+<script>/*VENDOR_SQLWASM*/</script>
+<script>/*PHASE1A*/</script>
+<script>/*PHASE1B*/</script>
+<script>/*PHASE1C*/</script>
+<script>/*PHASE1D*/</script>
+<script>/*LOGIN_SCRIPT*/</script>
+</body></html>

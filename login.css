@@ -1,0 +1,53 @@
+/* Login screen — 1:1 visual copy of the target login page. */
+@font-face{font-family:"Vazirmatn UI FD";src:url(__LOGIN_FONT_REGULAR__) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Vazirmatn UI FD";src:url(__LOGIN_FONT_MEDIUM__) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Vazirmatn UI FD";src:url(__LOGIN_FONT_BLACK__) format("woff2");font-weight:900;font-style:normal;font-display:swap}
+
+#loginScreen{
+  position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;
+  direction:ltr;overflow-x:hidden;overflow-y:auto;
+  background-color:#e8e8e8;background-image:url(__LOGIN_BG__);background-position:center;background-repeat:no-repeat;background-size:cover;
+  color:#000;font-family:"Vazirmatn UI FD",Vazirmatn,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.5;
+}
+html.auth-ok #loginScreen{display:none!important}
+#loginScreen *{box-sizing:border-box}
+#loginScreen input,#loginScreen button{font-family:inherit}
+.login-container{flex:none;width:calc(100% - 48px);max-width:1536px;padding:100px 0}
+.login-wrap{display:flex;flex-direction:column;justify-content:center;align-items:center;margin-top:12px}
+.login-card{position:relative;display:flex;flex-direction:column;justify-content:center;width:384px;max-width:calc(100vw - 16px);padding:20px;background:rgba(255,255,255,.3);border:4px solid rgba(255,255,255,.5);border-radius:6px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.login-logo{position:absolute;top:-73.6px;left:50%;transform:translateX(-50%);width:250px;max-width:100%;height:160px;display:flex;align-items:center;justify-content:center;z-index:10}
+.login-logo img{display:block;width:auto;height:auto;max-width:250px;max-height:160px}
+.login-head{display:flex;flex-direction:column;justify-content:center;align-items:center;margin-top:32px}
+.login-title{direction:rtl;margin:28px 0 12px;padding-top:28px;color:#000;font-family:"Vazirmatn UI FD",Vazirmatn,"Segoe UI",Tahoma,sans-serif;font-size:16px;font-weight:900;line-height:24px;text-align:center;white-space:nowrap}
+.login-form-wrap{margin-top:20px}
+.login-form{display:block;margin:0;padding:0}
+.login-item{margin:0 0 24px;padding:0}
+.login-item.has-error{margin-bottom:0}
+.login-input{display:flex;align-items:center;gap:4px;width:100%;height:40px;margin:0;padding:7px 11px;background:#fff;border:1px solid rgba(0,0,0,.4);border-radius:8px;color:#000;font-size:16px;line-height:1.5;direction:rtl;transition:border-color .2s,box-shadow .2s}
+.login-input:focus-within{border-color:#4096ff;box-shadow:0 0 0 2px rgba(5,145,255,.1)}
+.login-item.has-error .login-input,.login-item.has-error .login-input:focus-within{border-color:#ff4d4f;box-shadow:0 0 0 2px rgba(255,77,79,.1)}
+.login-input input{flex:1 1 auto;min-width:0;width:100%;height:24px;margin:0;padding:0;border:0;border-radius:0;outline:none;background:transparent;box-shadow:none;color:#000;font-family:"Vazirmatn UI FD",Vazirmatn,"Segoe UI",Tahoma,sans-serif;font-size:14px;font-weight:400;line-height:24px;direction:rtl;text-align:right}
+.login-input input:focus{outline:none;box-shadow:none}
+.login-input input::placeholder{color:rgba(0,0,0,.45);opacity:1}
+.login-prefix,.login-suffix{display:inline-flex;align-items:center;justify-content:center;flex:none;width:16px;height:16px}
+.login-prefix{color:#000}
+.login-input-password{direction:ltr}
+.login-suffix{color:rgba(0,0,0,.45)}
+.login-eye{margin:0;padding:0;width:16px;height:16px;border:0;border-radius:0;background:transparent;box-shadow:none;color:inherit;cursor:pointer;line-height:1}
+#loginScreen .login-eye:hover{background:transparent;border:0;color:rgba(0,0,0,.65)}
+#loginScreen .login-eye:focus{outline:none;box-shadow:none}
+.login-eye .eye-open{display:none}
+.login-eye.is-visible .eye-open{display:block}
+.login-eye.is-visible .eye-off{display:none}
+.login-error{display:none;justify-content:flex-end;width:fit-content;margin-top:4px;margin-left:auto;padding:1.6px;border-radius:4px;background:rgba(255,255,255,.5);color:#ff4d4f;font-size:14px;font-weight:700;line-height:22px;direction:rtl}
+.login-item.has-error .login-error{display:flex}
+.login-auth-error{display:none;margin-top:12px;padding:4px 8px;border-radius:4px;background:rgba(255,255,255,.8);color:#ff4d4f;font-size:14px;font-weight:700;line-height:1.5;text-align:center}
+.login-auth-error.on{display:block}
+.login-submit{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;height:40px;margin:16px 0 0;padding:0 15px;background:#031837;border:1px solid transparent;border-radius:8px;color:#fff;font-family:"Vazirmatn UI FD",Vazirmatn,"Segoe UI",Tahoma,sans-serif;font-size:16px;font-weight:500;line-height:1.5;box-shadow:0 1px 2px rgba(0,0,0,.05);cursor:pointer;transition:background .2s,border-color .2s}
+#loginScreen .login-submit:hover{background:#0b2a5a;border-color:transparent;color:#fff}
+#loginScreen .login-submit:focus-visible{outline:2px solid #4096ff;outline-offset:2px}
+.login-footer{width:384px;max-width:calc(100vw - 16px);margin-top:12px;padding:8px;border-radius:6px;background:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.login-footer a{display:flex;justify-content:space-evenly;align-items:center;width:100%;color:#000;text-decoration:none;font-family:"Vazirmatn UI FD",Vazirmatn,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:24px}
+.login-footer img{display:block;width:24px;height:24px;margin-left:4px;object-fit:contain}
+.login-footer p{margin:0;white-space:nowrap}
+@media(max-width:400px){.login-card,.login-footer{width:350px}}

@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "name": "WebGIS سه‌بعدی زیرساخت شهرک علمی تحقیقاتی اصفهان",
+    "name_en": "Isfahan Science and Research Town 3D Utility WebGIS",
+    "city": "اصفهان",
+    "district": "شهرک علمی تحقیقاتی اصفهان — خمینی‌شهر، اصفهان",
+    "generated": "2026-11-23",
+    "seed": 20261124,
+    "bbox": [
+      51.4984158,
+      32.7089028,
+      51.5203905,
+      32.7221355
+    ],
+    "center": [
+      51.509403,
+      32.715519
+    ],
+    "lon0": 51.509403145774,
+    "lat0": 32.71551915292679,
+    "source_note": "Context: OpenStreetMap contributors, ODbL. Telecom, water, electricity and gas: synthetic generated for this site.",
+    "telecom_note": "شبکهٔ مخابراتی مختص همین محدوده است و روی گراف معابر OSM تولید شده؛ نقشهٔ برداشت‌شدهٔ واقعی نیست.",
+    "telecom": {
+      "name": "شبکهٔ مخابراتی شهرک علمی تحقیقاتی اصفهان",
+      "target": "شهرک علمی تحقیقاتی اصفهان",
+      "target_en": "Isfahan Science and Research Town",
+      "source": "site-specific telecom generator",
+      "method": "manholes on clipped OSM road graph + terminals on building centroids + meshed FDH/FDT/FAT cables",
+      "generated": "2026-11-23",
+      "seed": 20261124,
+      "counts": {
+        "manholes": 620,
+        "terminals": 40,
+        "channels": 694,
+        "cables": 113,
+        "routed_cables": 113,
+        "note": "شبکهٔ مخابراتی مختص همین محدوده، مولد بر گراف معابر OSM."
+      },
+      "note": "این شبکه نقشهٔ برداشت‌شدهٔ واقعی نیست؛ توپولوژی برای تحلیل قطع و مسیر جایگزین است."
+    },
+    "counts": {
+      "buildings": 130,
+      "roads": 137,
+      "landmarks": 7,
+      "utility_lines": 1032,
+      "utility_nodes": 996,
+      "service_lines": 74,
+      "conflicts": 40,
+      "telecom_manholes": 620,
+      "telecom_terminals": 40,
+      "telecom_channels": 694
+    }
+  },
+  "qa": {
+    "utilities": {
+      "telecom": {
+        "label": "مخابرات",
+        "lines": 694,
+        "nodes": 660,
+        "services": 45,
+        "components": 1,
+        "largest_component_edges": 660,
+        "length_km": 23.13,
+        "source_nodes": 40
+      },
+      "water": {
+        "label": "آب",
+        "lines": 154,
+        "nodes": 152,
+        "services": 7,
+        "components": 1,
+        "largest_component_edges": 152,
+        "length_km": 2.56,
+        "source_nodes": 2
+      },
+      "electricity": {
+        "label": "برق",
+        "lines": 81,
+        "nodes": 81,
+        "services": 8,
+        "components": 1,
+        "largest_component_edges": 81,
+        "length_km": 1.26,
+        "source_nodes": 2
+      },
+      "gas": {
+        "label": "گاز",
+        "lines": 103,
+        "nodes": 103,
+        "services": 14,
+        "components": 1,
+        "largest_component_edges": 103,
+        "length_km": 2.25,
+        "source_nodes": 2
+      }
+    },
+    "seed": 20261124,
+    "conflicts": 40
+  }
+}
